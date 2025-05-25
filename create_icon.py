@@ -1,0 +1,1 @@
+python3 -c "from PIL import Image, ImageDraw; img = Image.new('RGBA', (512, 512), (52, 152, 219, 255)); draw = ImageDraw.Draw(img); draw.ellipse((50, 50, 462, 462), fill=(41, 128, 185, 255)); draw.rectangle((150, 150, 362, 362), fill=(255, 255, 255, 255)); img.save('/home/ubuntu/fixed_project_v3/icon/cosmic_rescue_icon.png')"
