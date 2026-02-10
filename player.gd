@@ -47,9 +47,11 @@ func _physics_process(delta):
 
 func check_collisions():
 	# Получаем все столкновения
-	for i in get_slide_collision_count():
+	for i in range(get_slide_collision_count()):
 		var collision = get_slide_collision(i)
 		var collider = collision.get_collider()
+		if collider == null:
+			continue
 		
 		# Проверяем тип объекта, с которым столкнулись
 		if collider.is_in_group("enemies"):
