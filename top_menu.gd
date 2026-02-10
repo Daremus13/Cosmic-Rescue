@@ -24,27 +24,37 @@ func update_hints_display():
 
 func _on_restart_button_pressed():
 	# Вызываем функцию перезапуска уровня из level_manager
-	var level_manager = get_parent().get_parent()
-	if level_manager.has_method("restart_level"):
+	var level_manager = get_level_manager()
+	if level_manager and level_manager.has_method("restart_level"):
 		level_manager.restart_level()
 
 func _on_back_button_pressed():
 	# Возврат в главное меню
 	# В полной реализации здесь будет переход на сцену главного меню
 	print("Возврат в главное меню")
-	# Временная реализация - перезапуск текущего уровня
-	var level_manager = get_parent().get_parent()
-	if level_manager.has_method("restart_level"):
+	var level_manager = get_level_manager()
+	if level_manager and level_manager.has_method("return_to_main_menu"):
+		level_manager.return_to_main_menu()
+	elif level_manager and level_manager.has_method("restart_level"):
 		level_manager.restart_level()
 
 func _on_skip_button_pressed():
 	# Пропуск уровня
 	# В полной реализации здесь будет логика показа рекламы и перехода на следующий уровень
 	print("Пропуск уровня")
-	# Временная реализация - перезапуск текущего уровня
-	var level_manager = get_parent().get_parent()
-	if level_manager.has_method("restart_level"):
+	var level_manager = get_level_manager()
+	if level_manager and level_manager.has_method("skip_level"):
+		level_manager.skip_level()
+	elif level_manager and level_manager.has_method("restart_level"):
 		level_manager.restart_level()
+
+func get_level_manager():
+	var current_node = get_parent()
+	while current_node:
+		if current_node.has_method("restart_level") or current_node.has_method("skip_level") or current_node.has_method("return_to_main_menu"):
+			return current_node
+		current_node = current_node.get_parent()
+	return null
 
 # Публичные методы для управления подсказками из level_manager
 func set_hints(value):
